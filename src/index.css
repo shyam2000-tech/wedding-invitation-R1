@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ivory: #FAF8F3;
+  --color-parchment: #F3EFE6;
+  --color-linen: #E6DFD2;
+  --color-ink: #1F1D1A;
+  --color-ink-muted: #5A544B;
+  --color-ink-soft: #716A5F;
+  --color-bronze: #856838;
+  --color-bronze-dark: #6E552C;
+  --color-bronze-soft: #B59C72;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.font-serif {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Subtle archival cotton-paper surface grain */
+.paper-grain {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(181, 156, 114, 0.08), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(181, 156, 114, 0.06), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Smooth calligraphic entrance animations using compositor-only properties */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes monogramReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes petalDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes subtleBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: var(--stroke-len, 320);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-fade-rise {
+  opacity: 0;
+  animation: fadeRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-monogram {
+  opacity: 0;
+  animation: monogramReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-petal-sway {
+  animation: petalDrift 7s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: subtleBounce 2.6s ease-in-out infinite;
+}
+
+.floral-stroke {
+  stroke-dasharray: var(--stroke-len, 320);
+  stroke-dashoffset: var(--stroke-len, 320);
+  animation: strokeDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-350 { animation-delay: 350ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-650 { animation-delay: 650ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Scroll reveal transition */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Soft botanical frame shadow */
+.folio-shadow {
+  box-shadow:
+    0 24px 64px -32px rgba(31, 29, 26, 0.14),
+    0 4px 16px -6px rgba(31, 29, 26, 0.05);
+}
+
+/* Monogram subtle antique tint via CSS filter (keeps PNG transparency crisp) */
+.ink-tint {
+  filter: sepia(20%) saturate(45%) brightness(1.06) contrast(0.95);
+}
+
+/* Luxury wedding envelope tactile paper & 3D folding choreography */
+.envelope-paper {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='en'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23en)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.envelope-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 42%;
+}
+
+.envelope-3d {
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-3d {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.92s cubic-bezier(0.32, 0.08, 0.22, 1), filter 0.65s ease;
+  will-change: transform;
+}
+
+.envelope-flap-3d.is-open {
+  transform: rotateX(-178deg);
+}
+
+.envelope-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-face-back {
+  transform: rotateX(180deg);
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes promptPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes sealGlow {
+  0%, 100% {
+    filter: drop-shadow(0 8px 14px rgba(31, 29, 26, 0.28)) drop-shadow(0 2px 4px rgba(31, 29, 26, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 11px 18px rgba(133, 104, 56, 0.34)) drop-shadow(0 3px 5px rgba(31, 29, 26, 0.22));
+  }
+}
+
+.animate-envelope-float {
+  animation: envelopeFloat 4.8s ease-in-out infinite;
+}
+
+.animate-prompt-pulse {
+  animation: promptPulse 2.8s ease-in-out infinite;
+}
+
+.animate-seal-glow {
+  animation: sealGlow 3.6s ease-in-out infinite;
+}
+
+/* 3D Carved Floral Sanctuary Double Doors Opening Choreography */
+.sanctuary-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.sanctuary-door-wing {
+  transform-style: preserve-3d;
+  transition:
+    transform 1.38s cubic-bezier(0.24, 0.08, 0.18, 1),
+    opacity 0.68s ease 0.52s,
+    box-shadow 0.9s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sanctuary-door-left {
+  transform-origin: left center;
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+}
+
+.sanctuary-door-right {
+  transform-origin: right center;
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+}
+
+.sanctuary-door-left.is-open {
+  transform: rotateY(-108deg) translate3d(-16px, 0, 0);
+  opacity: 0;
+}
+
+.sanctuary-door-right.is-open {
+  transform: rotateY(108deg) translate3d(16px, 0, 0);
+  opacity: 0;
+}
+
+@keyframes sealHaloRing {
+  0% {
+    opacity: 0.58;
+    transform: translate3d(-50%, -50%, 0) scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.62);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.62);
+  }
+}
+
+@keyframes petalBurstOut {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  }
+  18% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 90px), var(--by, -80px), 0) scale(1.05) rotate(var(--brot, 190deg));
+  }
+}
+
+.animate-seal-halo {
+  animation: sealHaloRing 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.petal-burst {
+  animation: petalBurstOut 1.8s cubic-bezier(0.18, 0.72, 0.25, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Sunlit floral archway & swan ambient animations (compositor-only) */
+@keyframes archKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.038) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes sunbeamBreathe {
+  0%, 100% {
+    opacity: 0.48;
+    transform: rotate(-28deg) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: rotate(-26deg) translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes birdGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 6px, 0) scale(0.85);
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260px, -28px, 0) scale(1.05);
+  }
+}
+
+@keyframes moteTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(6px, -10px, 0) scale(1.2);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 28px), 86vh, 0) rotate(var(--petal-rot, 140deg));
+  }
+}
+
+@keyframes waterRipple {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.65);
+  }
+  28% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 2px, 0) scale(1.75);
+  }
+}
+
+@keyframes waterShimmer {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(-6px, 0, 0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.arch-ken-burns {
+  animation: archKenBurns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sunbeam-ray {
+  animation: sunbeamBreathe 9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.bird-glide {
+  animation: birdGlide 20s linear infinite;
+  will-change: transform, opacity;
+}
+
+.mote-twinkle {
+  animation: moteTwinkle 6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.petal-fall {
+  animation: petalFall 12s linear infinite;
+  will-change: transform, opacity;
+}
+
+.water-ripple {
+  animation: waterRipple 4.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.water-shimmer {
+  animation: waterShimmer 6.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-monogram,
+  .animate-petal-sway,
+  .animate-scroll-cue,
+  .floral-stroke,
+  .animate-envelope-float,
+  .animate-prompt-pulse,
+  .animate-seal-glow,
+  .arch-ken-burns,
+  .sunbeam-ray,
+  .bird-glide,
+  .mote-twinkle,
+  .petal-fall,
+  .water-ripple,
+  .water-shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .petal-fall,
+  .bird-glide,
+  .petal-burst,
+  .animate-seal-halo {
+    opacity: 0 !important;
+  }
+
+  .reveal-section,
+  .envelope-flap-3d,
+  .sanctuary-door-wing {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
