@@ -30,6 +30,7 @@ export interface WeddingDetails {
     venueQr: string;
     archScene: string;
     sanctuaryDoors: string;
+    weddingSong: string;
   };
 }
 
@@ -70,6 +71,7 @@ export const WEDDING_DETAILS: WeddingDetails = {
     venueQr: '/assets/invitation/venue-qr.png',
     archScene: '/assets/invitation/arch-scene.jpg',
     sanctuaryDoors: '/assets/invitation/sanctuary-doors.jpg',
+    weddingSong: '/assets/invitation/wedding-song.mp3',
   },
 };
 

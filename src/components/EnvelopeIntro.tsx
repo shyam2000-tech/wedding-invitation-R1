@@ -10,6 +10,7 @@ import { WEDDING_DETAILS } from '../utils/wedding';
 import { WaxSeal } from './WaxSeal';
 
 interface EnvelopeIntroProps {
+  onOpenStart?: () => void;
   onOpened?: () => void;
 }
 
@@ -41,7 +42,7 @@ const BURST_PETALS = [
   { id: 8, bx: '48px', by: '-158px', rot: '155deg', size: 7, delay: '60ms', tint: '#F5DDC1' },
 ];
 
-export function EnvelopeIntro({ onOpened }: EnvelopeIntroProps) {
+export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
   const [phase, setPhase] = useState<EnvelopePhase>(() => {
     if (typeof window === 'undefined') {
       return 'closed';
@@ -96,6 +97,7 @@ export function EnvelopeIntro({ onOpened }: EnvelopeIntroProps) {
       return;
     }
     hasTriggeredRef.current = true;
+    onOpenStart?.();
 
     const prefersReduced =
       typeof window !== 'undefined' &&
