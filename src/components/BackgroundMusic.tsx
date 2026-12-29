@@ -9,9 +9,8 @@ interface BackgroundMusicProps {
 }
 
 /**
- * Unobtrusive archival-style floating audio controller for the wedding song.
- * Playback begins automatically when the guest opens the sanctuary doors and
- * can be paused or resumed at any time.
+ * Compact, unobtrusive floating sound icon toggle for the wedding song.
+ * Visible on both the opening sanctuary doors and the main invitation.
  */
 export function BackgroundMusic({
   audioRef,
@@ -23,6 +22,7 @@ export function BackgroundMusic({
       <audio
         ref={audioRef}
         src={WEDDING_DETAILS.assets.weddingSong}
+        autoPlay
         loop
         preload="auto"
         aria-hidden="true"
@@ -31,42 +31,15 @@ export function BackgroundMusic({
       <button
         type="button"
         onClick={onToggle}
-        aria-label={isPlaying ? 'Pause wedding song' : 'Play wedding song'}
+        aria-label={isPlaying ? 'Mute wedding song' : 'Play wedding song'}
         aria-pressed={isPlaying}
-        className="fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-2.5 rounded-full border border-[#B59C72]/60 bg-[#FAF8F3]/90 px-3.5 py-2 text-[#241E17] shadow-[0_8px_24px_rgba(36,30,23,0.12)] backdrop-blur-md transition-all duration-300 hover:border-[#856838] hover:bg-[#FAF8F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#856838] sm:right-7 sm:bottom-7 sm:px-4 sm:py-2.5"
+        className="fixed right-4 bottom-4 z-[60] flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#B59C72]/60 bg-[#FAF8F3]/88 text-[#6E552C] shadow-[0_4px_16px_rgba(36,30,23,0.12)] backdrop-blur-md transition-all duration-300 hover:border-[#856838] hover:bg-[#FAF8F3] hover:text-[#241E17] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#856838] sm:right-6 sm:bottom-6"
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#856838]/12 text-[#6E552C]">
-          {isPlaying ? (
-            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-        </span>
-
-        <span className="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-[#5A5042]">
-          {isPlaying ? 'Sound On' : 'Sound Off'}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className="flex h-3 items-end gap-[2.5px]"
-        >
-          <span
-            className={`w-[2px] rounded-full bg-[#856838] transition-all duration-300 ${
-              isPlaying ? 'music-bar-1 h-3' : 'h-1 opacity-45'
-            }`}
-          />
-          <span
-            className={`w-[2px] rounded-full bg-[#856838] transition-all duration-300 ${
-              isPlaying ? 'music-bar-2 h-2.5' : 'h-1.5 opacity-45'
-            }`}
-          />
-          <span
-            className={`w-[2px] rounded-full bg-[#856838] transition-all duration-300 ${
-              isPlaying ? 'music-bar-3 h-3' : 'h-1 opacity-45'
-            }`}
-          />
-        </span>
+        {isPlaying ? (
+          <Volume2 className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <VolumeX className="h-4 w-4 opacity-75" aria-hidden="true" />
+        )}
       </button>
     </>
   );

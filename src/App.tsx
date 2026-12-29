@@ -17,13 +17,21 @@ export default function App() {
       return;
     }
 
-    audio.volume = 0.65;
+    audio.volume = 0.25;
 
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
 
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
+
+    // Attempt immediate playback on the opening animation page
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        setIsPlaying(false);
+      });
+    }
 
     return () => {
       audio.removeEventListener('play', handlePlay);
