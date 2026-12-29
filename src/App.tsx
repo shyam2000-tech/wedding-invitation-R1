@@ -17,7 +17,7 @@ export default function App() {
       return;
     }
 
-    audio.volume = 0.25;
+    audio.volume = 0.08;
 
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
