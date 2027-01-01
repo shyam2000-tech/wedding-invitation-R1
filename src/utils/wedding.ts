@@ -29,7 +29,9 @@ export interface WeddingDetails {
     arabicMonogram: string;
     venueQr: string;
     archScene: string;
+    archSceneWide: string;
     sanctuaryDoors: string;
+    sanctuaryDoorsWide: string;
     weddingSong: string;
   };
 }
@@ -70,7 +72,9 @@ export const WEDDING_DETAILS: WeddingDetails = {
     arabicMonogram: '/assets/invitation/arabic-monogram.png',
     venueQr: '/assets/invitation/venue-qr.png',
     archScene: '/assets/invitation/arch-scene.jpg',
+    archSceneWide: '/assets/invitation/arch-scene-wide.jpg',
     sanctuaryDoors: '/assets/invitation/sanctuary-doors.jpg',
+    sanctuaryDoorsWide: '/assets/invitation/sanctuary-doors-wide.jpg',
     weddingSong: '/assets/invitation/wedding-song.mp3',
   },
 };

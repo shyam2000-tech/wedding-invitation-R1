@@ -42,6 +42,8 @@ const BURST_PETALS = [
   { id: 8, bx: '48px', by: '-158px', rot: '155deg', size: 7, delay: '60ms', tint: '#F5DDC1' },
 ];
 
+const WIDE_MEDIA_QUERY = '(min-width: 768px) and (min-aspect-ratio: 11/10)';
+
 export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
   const [phase, setPhase] = useState<EnvelopePhase>(() => {
     if (typeof window === 'undefined') {
@@ -63,6 +65,10 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
     const prevBodyOverflow = document.body.style.overflow;
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevOverscroll = document.body.style.overscrollBehavior;
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
 
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
@@ -125,7 +131,6 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
 
   const sealReleased = isPhaseAtLeast(phase, 'seal-release');
   const doorsOpen = isPhaseAtLeast(phase, 'flap-open');
-  const lightBlooming = isPhaseAtLeast(phase, 'card-rise');
   const expanding = isPhaseAtLeast(phase, 'expand');
   const statusLabel = getEnvelopeStatusLabel(phase);
 
@@ -140,50 +145,8 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
         expanding ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Desktop full-bleed luminous courtyard atmosphere matching HeroCover */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 overflow-hidden bg-[#F5ECDC] transition-opacity duration-[1100ms] ease-out ${
-          doorsOpen ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        {!doorsFailed && (
-          <img
-            src={WEDDING_DETAILS.assets.sanctuaryDoors}
-            alt=""
-            referrerPolicy="no-referrer"
-            onError={() => setDoorsFailed(true)}
-            className="hidden h-full w-full scale-115 object-cover object-center opacity-55 blur-2xl saturate-[0.9] brightness-[1.06] sm:block"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF3E3]/65 via-[#F6ECDC]/40 to-[#EFE3CE]/65 sm:from-[#FAF3E3]/55 sm:via-[#F6ECDC]/30 sm:to-[#EFE3CE]/55" />
-      </div>
-
-      {/* Golden morning sunlight bloom pouring from behind the parted doors */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-all duration-[1100ms] ease-out ${
-          expanding
-            ? 'opacity-0'
-            : lightBlooming
-              ? 'opacity-75'
-              : doorsOpen
-                ? 'opacity-95'
-                : sealReleased
-                  ? 'opacity-45'
-                  : 'opacity-0'
-        }`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_50%_50%,rgba(255,250,236,0.92)_0%,rgba(252,240,214,0.48)_45%,rgba(250,242,226,0)_78%)]" />
-        <div
-          className={`absolute inset-y-0 left-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#FFFDF7] to-transparent transition-all duration-[900ms] ease-out ${
-            doorsOpen ? 'w-[70vw] opacity-55 blur-xl' : sealReleased ? 'w-3 opacity-85 blur-[2px]' : 'w-0 opacity-0'
-          }`}
-        />
-      </div>
-
-      {/* Centered 9:16 3D Sanctuary Double-Door Stage (exact silhouette of HeroCover!) */}
-      <div className="sanctuary-stage relative z-10 h-full w-full overflow-hidden sm:h-svh sm:min-h-[680px] sm:w-auto sm:aspect-[9/16] sm:overflow-visible">
+      {/* Full-bleed responsive 3D Sanctuary Double-Door Stage (9:16 portrait on mobile, 16:9 courtyard on laptop) */}
+      <div className="sanctuary-stage relative z-10 h-full w-full overflow-hidden">
         <button
           type="button"
           onClick={handleOpen}
@@ -193,10 +156,9 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
             phase === 'closed' ? 'cursor-pointer' : 'cursor-default'
           }`}
         >
-          {/* Soft horizontal edge feather on desktop so closed doors dissolve into courtyard glow */}
           <span
             aria-hidden="true"
-            className="pointer-events-none relative block h-full w-full sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3%,black_97%,transparent_100%)]"
+            className="pointer-events-none relative block h-full w-full"
           >
             {/* LEFT 3D CARVED FLORAL DOOR WING */}
             <span
@@ -207,12 +169,19 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
               }`}
             >
               {!doorsFailed && (
-                <img
-                  src={WEDDING_DETAILS.assets.sanctuaryDoors}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-cover object-center"
-                />
+                <picture className="pointer-events-none absolute inset-y-0 left-0 block h-full w-[200%] max-w-none">
+                  <source
+                    media={WIDE_MEDIA_QUERY}
+                    srcSet={WEDDING_DETAILS.assets.sanctuaryDoorsWide}
+                  />
+                  <img
+                    src={WEDDING_DETAILS.assets.sanctuaryDoors}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={() => setDoorsFailed(true)}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </picture>
               )}
               {/* Subtle warm inner seam shadow along vertical center edge */}
               <span className="pointer-events-none absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-[#6B5028]/18 to-transparent" />
@@ -227,12 +196,19 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
               }`}
             >
               {!doorsFailed && (
-                <img
-                  src={WEDDING_DETAILS.assets.sanctuaryDoors}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-cover object-center"
-                />
+                <picture className="pointer-events-none absolute inset-y-0 right-0 block h-full w-[200%] max-w-none">
+                  <source
+                    media={WIDE_MEDIA_QUERY}
+                    srcSet={WEDDING_DETAILS.assets.sanctuaryDoorsWide}
+                  />
+                  <img
+                    src={WEDDING_DETAILS.assets.sanctuaryDoors}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={() => setDoorsFailed(true)}
+                    className="h-full w-full object-cover object-center"
+                  />
+                </picture>
               )}
               {/* Subtle warm inner seam shadow along vertical center edge */}
               <span className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#6B5028]/18 to-transparent" />
@@ -328,11 +304,11 @@ export function EnvelopeIntro({ onOpenStart, onOpened }: EnvelopeIntroProps) {
           >
             {/* Expanding golden halo ring when closed */}
             {phase === 'closed' && (
-              <span className="animate-seal-halo absolute top-1/2 left-1/2 block h-[clamp(96px,25vw,122px)] w-[clamp(96px,25vw,122px)] rounded-full border border-[#DFC186]/80" />
+              <span className="animate-seal-halo absolute top-1/2 left-1/2 block h-[clamp(96px,25vw,122px)] w-[clamp(96px,25vw,122px)] rounded-full border border-[#DFC186]/80 md:h-[132px] md:w-[132px]" />
             )}
 
             <span
-              className={`block h-[clamp(74px,19vw,96px)] w-[clamp(74px,19vw,96px)] transition-all duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`block h-[clamp(74px,19vw,96px)] w-[clamp(74px,19vw,96px)] transition-all duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:h-[104px] md:w-[104px] ${
                 sealReleased
                   ? 'scale-[1.45] rotate-[28deg] opacity-0 blur-[2px]'
                   : 'animate-seal-glow group-hover:scale-[1.07] group-active:scale-[0.95]'

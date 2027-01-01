@@ -12,6 +12,37 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
+    const resetToTop = () => {
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + window.location.search,
+        );
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    resetToTop();
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        resetToTop();
+      }
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    return () => {
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, []);
+
+  useEffect(() => {
     const audio = audioRef.current;
     if (!audio) {
       return;
@@ -40,6 +71,15 @@ export default function App() {
   }, []);
 
   const handleOpenStart = useCallback(() => {
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search,
+      );
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
     const audio = audioRef.current;
     if (!audio) {
       return;
